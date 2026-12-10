@@ -10,6 +10,9 @@ Live: https://moly2000.github.io/DHAFRA-365/v7/
 - **Voice conversation mode.** When sound is on, a finished spoken question is sent automatically; otherwise the transcript stays editable before sending.
 - **Emirati-dialect brain (worker V7).** New system prompt in Emirati dialect, dialect glossary (e.g. "ياي" = coming), spoken-length answers, and a curated Al Dhafra knowledge base so the agent does not invent places, prices or phone numbers. Code: `/worker/dhafran-worker.js`.
 
+## Local Partners Marketplace (demo)
+Responding to tester feedback ("let me book a camp from the platform, with everything in one trusted place"), V7 adds a **Partners** section: demo quad-bike rentals, a family dates shop and a desert camp company. Visitors add items to one trip basket and send booking requests (no payments). The section shows the business model — a 5% commission per confirmed booking or an 1,800 AED annual partner plan — how much of each booking stays with local businesses, and a partner calculator with break-even. All partners, prices and plans are illustrative and to be validated with Al Dhafra businesses.
+
 ## Cost
 Zero. Cloudflare Workers + Workers AI free daily allocation, Munsit free signup credits, browser speech APIs. No secrets in this repo.
 
