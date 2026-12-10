@@ -1,2 +1,2 @@
-// Set to the deployed HTTPS worker URL; never put an API key here.
-window.DHAFRAN_ENDPOINT = '';
+// DHAFRAN AI Backend Connection
+window.DHAFRAN_ENDPOINT = 'https://dhafran-ai.moamalalani2000.workers.dev';
