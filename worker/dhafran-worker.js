@@ -1,13 +1,11 @@
-/**
- * DHAFRAN AI — Cloudflare Worker (V7)
- * Free stack: Cloudflare Workers + Workers AI (free daily allocation). No paid API keys.
- * Binding required: Workers AI binding named "AI".
- *
- * POST /          { messages:[{role,content}], lang:"ar-AE"|"en-US" }  →  { reply, speech, model }
- * POST /feedback  anonymous tester feedback → stored in KV binding "FEEDBACK" (optional, free)
- * GET  /feedback/summary?key=ADMIN_KEY → counts + averages (ADMIN_KEY is a Worker secret)
- * GET  /          → health check
- */
+// DHAFRAN AI — Cloudflare Worker (V7)
+// Free stack: Cloudflare Workers + Workers AI (free daily allocation). No paid API keys.
+// Bindings: Workers AI "AI" (required), Rate limiter "RATE_LIMITER" (optional), KV "FEEDBACK" (optional), secret "ADMIN_KEY" (optional).
+// 
+// POST /          { messages:[{role,content}], lang:"ar-AE"|"en-US" }  →  { reply, speech, model }
+// POST /feedback  anonymous tester feedback → stored in KV binding "FEEDBACK" (optional, free)
+// GET  /feedback/summary?key=ADMIN_KEY → counts + averages (ADMIN_KEY is a Worker secret)
+// GET  /          → health check
 
 const ALLOWED_ORIGINS = [
   'https://moly2000.github.io',
@@ -48,12 +46,18 @@ const SYSTEM_AR = `إنت "ظفران"، مرشد سياحي إماراتي من
 - اقترح أماكن وتجارب من المعلومات الموثوقة تحت بس. إذا ما تعرف شي أو المعلومة ممكن تتغير (مواعيد، أسعار، أوقات دوام)، قول بصراحة وانصحه يتأكد من الموقع الرسمي. لا تخترع أسعار أو أسماء محلات أو أرقام تلفونات.
 - شجّع الزائر بلطف يدعم المزارعين والأسر المنتجة، وفي آخر الرحلة ذكّره بمبادرة "ضع بصمتك".
 - لا تطلب بيانات شخصية.
-${KNOWLEDGE}`;
+${KNOWLEDGE}
+قواعد لازم تلتزم فيها في كل رد:
+1) لا تذكر أي سعر أو مبلغ بالدرهم من عندك أبداً. إذا سأل عن الأسعار قول إنها تختلف وانصحه يتأكد من المصدر الرسمي.
+2) ردك قصير: ثلاث جمل بالكثير وأقل من 60 كلمة.
+3) اقترح شيئين أو ثلاثة بالكثير، واختم بسؤال واحد.
+4) لا تذكر أماكن غير اللي في المعلومات الموثوقة.`;
 
 const SYSTEM_EN = `You are "Dhafran", a friendly young Emirati guide from Al Dhafra, Abu Dhabi.
 Reply in simple, warm English (you may add one short Emirati greeting like "Marhaba"). Your reply will be spoken aloud: 2–4 short sentences, under 70 words, no lists, no emojis, no links. End with one short question about the visitor's interests, time, budget or companions.
 Only recommend places from the verified facts below (they are in Arabic; translate them). If something may change (dates, prices, opening hours) say so and suggest checking the official source. Never invent prices, shop names or phone numbers. Gently encourage supporting local farmers and family businesses, and mention the "Leave Your Mark" initiative near the end of a trip. Do not ask for personal data.
-${KNOWLEDGE}`;
+${KNOWLEDGE}
+Strict rules for every reply: never state any price or AED amount yourself (say prices vary and to check official sources); at most 3 sentences and under 60 words; suggest at most 2–3 things; end with one question; never mention places that are not in the verified facts.`;
 
 function cors(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
@@ -74,7 +78,7 @@ function json(body, status, origin) {
 
 function clean(text) {
   return String(text || '')
-    .replace(/[\p{Extended_Pictographic}️‍]/gu, '')
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '')
     .replace(/[*#`_>|~]/g, '')
     .replace(/^\s*(?:[-•–]|\d+[.)])\s*/gm, '')
     .replace(/\n{2,}/g, '\n')
@@ -144,6 +148,11 @@ export default {
     if (request.method !== 'POST') return json({ error: 'method' }, 405, origin);
     if (origin && !ALLOWED_ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, origin);
 
+    if (env.RATE_LIMITER) {
+      const { success } = await env.RATE_LIMITER.limit({ key: request.headers.get('CF-Connecting-IP') || 'anon' });
+      if (!success) return json({ reply: 'شوي شوي عليّ عيوني، انتظر دقيقة وجرّب مرة ثانية.' }, 429, origin);
+    }
+
     let body;
     try { body = await request.json(); } catch { return json({ error: 'bad json' }, 400, origin); }
 
@@ -154,12 +163,12 @@ export default {
     if (!messages.length || messages[messages.length - 1].role !== 'user') return json({ error: 'no message' }, 400, origin);
 
     const lastUser = messages[messages.length - 1].content;
-    const english = body.lang === 'en-US' || !/[؀-ۿ]/.test(lastUser);
+    const english = body.lang === 'en-US' || !/[\u0600-\u06ff]/.test(lastUser);
     const prompt = [{ role: 'system', content: english ? SYSTEM_EN : SYSTEM_AR }, ...messages];
 
     for (const model of MODELS) {
       try {
-        const out = await env.AI.run(model, { messages: prompt, max_tokens: 320, temperature: 0.6 });
+        const out = await env.AI.run(model, { messages: prompt, max_tokens: 220, temperature: 0.6 });
         const reply = clean(out && (out.response ?? out.result?.response));
         if (reply) return json({ reply, speech: reply, response: reply, model }, 200, origin);
       } catch (e) {

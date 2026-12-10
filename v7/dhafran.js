@@ -113,7 +113,7 @@
   function toSpeech(text) {
     return text
       .replace(/https?:\/\/\S+/g, '')
-      .replace(/[\p{Extended_Pictographic}️‍]/gu, '')
+      .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '')
       .replace(/[*#`_>|~\[\]]/g, '')
       .replace(/^\s*(?:[-•–]|\d+[.)])\s*/gm, '')
       .replace(/\bAED\b/gi, 'درهم')
@@ -157,7 +157,7 @@
   function speak(text) {
     if (!synth || !window.SpeechSynthesisUtterance) { status('الصوت غير مدعوم في هذا المتصفح.'); return; }
     stopSpeaking();
-    const arabic = /[؀-ۿ]/.test(text);
+    const arabic = /[\u0600-\u06ff]/.test(text);
     const voice = arabic ? chosen.ar : chosen.en;
     if (!voice) { status(arabic ? 'لا يوجد صوت عربي في هذا المتصفح — جرّب Microsoft Edge.' : 'No English voice available.'); return; }
     const natural = NATURAL.test(voice.name) || score(voice) >= 90;
