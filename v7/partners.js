@@ -16,7 +16,7 @@
   const PARTNERS = [
     {
       id: 'quad1', type: ['Quad bike rental', 'تأجير دراجات رباعية'], icon: '🏍️',
-      name: ['Dune Riders Liwa', 'دون رايدرز ليوا'], area: ['Near Tal Moreeb, Liwa', 'قرب تل مرعب، ليوا'], plan: 'commission',
+      name: ['Dune Riders Liwa', 'دون رايدرز ليوا'], img: 'img/quad.jpg', ll: [22.995, 53.805], area: ['Near Tal Moreeb, Liwa', 'قرب تل مرعب، ليوا'], plan: 'commission',
       note: ['Helmets, safety briefing and licensed guide included. Riders 16+.', 'خوذة وتعليمات سلامة ومرشد مرخّص. للأعمار 16 سنة فأكثر.'],
       items: [
         { id: 'q1', n: ['Quad bike · 1 hour', 'دراجة رباعية · ساعة'], p: 250 },
@@ -25,7 +25,7 @@
     },
     {
       id: 'quad2', type: ['Quad & buggy rental', 'تأجير رباعيات وبقي'], icon: '🚙',
-      name: ['Sahra Quad Hub', 'مركز صحراء للرباعيات'], area: ['Madinat Zayed', 'مدينة زايد'], plan: 'annual',
+      name: ['Sahra Quad Hub', 'مركز صحراء للرباعيات'], img: 'img/buggy.jpg', ll: [23.625, 53.735], area: ['Madinat Zayed', 'مدينة زايد'], plan: 'annual',
       note: ['Family buggies for 2–4 people, sunset slots.', 'بقي عائلي لشخصين إلى أربعة، ومواعيد وقت الغروب.'],
       items: [
         { id: 'b1', n: ['Family buggy · 1 hour', 'بقي عائلي · ساعة'], p: 300 },
@@ -34,7 +34,7 @@
     },
     {
       id: 'dates', type: ['Local dates shop', 'محل تمور محلي'], icon: '🌴',
-      name: ['Liwa Palm Dates — family farm shop', 'تمور نخيل ليوا — محل مزرعة عائلية'], area: ['Mezaira\'a, Liwa', 'مزيرعة، ليوا'], plan: 'commission',
+      name: ['Liwa Palm Dates — family farm shop', 'تمور نخيل ليوا — محل مزرعة عائلية'], img: 'img/dates.jpg', ll: [23.118, 53.83], area: ['Mezaira\'a, Liwa', 'مزيرعة، ليوا'], plan: 'commission',
       note: ['Grown and packed by a Liwa farming family. Pick up or delivery.', 'من إنتاج وتعبئة أسرة مزارعة في ليوا. استلام أو توصيل.'],
       items: [
         { id: 'd1', n: ['Khalas dates box · 1 kg', 'صندوق تمر خلاص · 1 كغ'], p: 60 },
@@ -44,7 +44,7 @@
     },
     {
       id: 'camp', type: ['Desert camp company', 'شركة مخيمات'], icon: '⛺',
-      name: ['Najmat Al Dhafra Camps', 'مخيمات نجمة الظفرة'], area: ['Liwa desert', 'صحراء ليوا'], plan: 'annual',
+      name: ['Najmat Al Dhafra Camps', 'مخيمات نجمة الظفرة'], img: 'img/camp.jpg', ll: [22.95, 54.05], area: ['Liwa desert', 'صحراء ليوا'], plan: 'annual',
       note: ['Tent, dinner, campfire and stargazing. Licensed operator.', 'خيمة وعشاء وشبّة نار ومراقبة النجوم. مشغّل مرخّص.'],
       items: [
         { id: 'c1', n: ['Overnight desert camp · per person', 'مبيت في المخيم · للشخص'], p: 350 },
@@ -53,6 +53,7 @@
     }
   ];
 
+  window.DHAFRA_PARTNERS = PARTNERS;
   const basket = new Map(); // itemId -> qty
   const findItem = id => {
     for (const pr of PARTNERS) for (const it of pr.items) if (it.id === id) return { pr, it };
@@ -115,6 +116,7 @@
         <div id="ptOut" aria-live="polite"></div>
         <small>${t('Illustrative pricing for the pilot; to be validated with Al Dhafra businesses.', 'أسعار توضيحية للمرحلة التجريبية، وسيتم التحقق منها مع مشاريع الظفرة.')}</small>
       </div>`;
+    s.querySelectorAll('[data-map]').forEach(b => b.onclick = () => window.DHAFRA_MAP && window.DHAFRA_MAP.focus(b.dataset.map));
     s.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { basket.set(b.dataset.add, (basket.get(b.dataset.add) || 0) + 1); renderBasket(); });
     $('ptN').oninput = $('ptV').oninput = calc;
     renderBasket();
@@ -125,10 +127,12 @@
   function card(pr) {
     const plan = PLANS[pr.plan];
     return `<article class="card pt-card">
+      ${pr.img ? `<figure class="pt-fig"><img src="${pr.img}" alt="${pr.type[+isAr()]}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${t('AI-generated illustrative image', 'صورة توضيحية مولّدة بالذكاء الاصطناعي')}</figcaption></figure>` : ''}
       <div class="pt-top"><span class="pt-ico">${pr.icon}</span><span class="tag">${t('Demo partner', 'شريك تجريبي')} · ${plan.label[+isAr()]}</span></div>
       <h3>${pr.name[+isAr()]}</h3>
       <small>${pr.type[+isAr()]} · ${pr.area[+isAr()]}</small>
       <p>${pr.note[+isAr()]}</p>
+      <button class="pt-map" data-map="${pr.id}">📍 ${t('Show on map', 'اعرضه على الخارطة')}</button>
       <ul class="pt-items">${pr.items.map(it => `<li><span>${it.n[+isAr()]}</span><b>${it.p} AED</b><button data-add="${it.id}" aria-label="${t('Add', 'أضف')} ${it.n[+isAr()]}">+ ${t('Add', 'أضف')}</button></li>`).join('')}</ul>
     </article>`;
   }
@@ -177,6 +181,8 @@
   const css = document.createElement('style');
   css.textContent = `
     .pt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:15px}
+.pt-fig{margin:-20px -20px 12px;position:relative}.pt-fig img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:15px 15px 0 0;display:block}.pt-fig figcaption{position:absolute;bottom:6px;inset-inline-start:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px}
+    .pt-map{background:transparent;color:#245c48;border:1px solid #245c48;padding:5px 10px;font-size:13px}.pt-map:hover{background:#eef4f0}
     .pt-card .pt-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
     .pt-ico{font-size:28px}
     .pt-items{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
