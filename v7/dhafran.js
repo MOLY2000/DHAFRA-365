@@ -26,7 +26,7 @@
         <button id="df-audio" type="button" aria-pressed="false">🔊 تفعيل الصوت</button>
         <button id="df-replay" type="button">إعادة</button>
         <button id="df-stop" type="button">إيقاف</button>
-        <select id="df-voice-pick" aria-label="صوت ظفران"></select>
+        <select id="df-voice-pick" aria-label="صوت ظفران" hidden></select>
         <select id="df-lang" aria-label="لغة المحادثة"><option value="ar-AE">العربية الإماراتية</option><option value="en-US">English</option></select>
       </div>
       <div id="df-voice-status" role="status"></div>
@@ -58,11 +58,11 @@
   }
 
   /* ---------- voice selection ---------- */
+  const FEMALE = /fatima|zariyah|amal|noura|laila|layla|hoda|salma|sana|rana|mouna|iman|amany|reem|aisha|hala|maryam|yasmin|mariam|female/i;
   function score(v) {
     const l = norm(v.lang), n = v.name || '', nat = NATURAL.test(n);
-    if (!l.startsWith('ar')) return -1;
+    if (!l.startsWith('ar') || FEMALE.test(n)) return -1;   // Dhafran is one Emirati man
     if (/hamdan/i.test(n)) return 100;
-    if (/fatima/i.test(n)) return 96;
     if (l === 'ar-ae') return nat ? 90 : 70;
     if (GULF.includes(l)) return nat ? 60 : 40;
     return nat ? 35 : 20;
@@ -77,8 +77,7 @@
     voices = synth.getVoices();
     const ar = voices.filter(v => score(v) >= 0).sort((a, b) => score(b) - score(a));
     const en = voices.filter(v => enScore(v) >= 0).sort((a, b) => enScore(b) - enScore(a));
-    const saved = safeGet('dhafranVoice');
-    chosen.ar = ar.find(v => v.name === saved) || ar[0] || null;
+    chosen.ar = ar[0] || null;
     chosen.en = en[0] || null;
     const pick = el('df-voice-pick');
     pick.innerHTML = ar.length
