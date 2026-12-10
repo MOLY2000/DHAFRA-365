@@ -64,6 +64,12 @@
       document.getElementById('map').scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => { map.flyTo(m.getLatLng(), 11, { duration: 1 }); setTimeout(() => m.openPopup(), 1100); }, 400);
     },
+    showAt(ll, html) {
+      if (!map) return;
+      document.getElementById('map').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => { map.flyTo(ll, 10, { duration: 1 }); setTimeout(() => L.popup({ maxWidth: 260 }).setLatLng(ll).setContent(html).openOn(map), 1100); }, 400);
+    },
+    get map() { return map; },
     redraw: draw
   };
 
