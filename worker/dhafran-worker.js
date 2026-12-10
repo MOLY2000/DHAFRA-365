@@ -5,6 +5,7 @@
 // POST /          { messages:[{role,content}], lang:"ar-AE"|"en-US" }  →  { reply, speech, model }
 // POST /feedback  anonymous tester feedback → stored in KV binding "FEEDBACK" (optional, free)
 // GET  /feedback/summary?key=ADMIN_KEY → counts + averages (ADMIN_KEY is a Worker secret)
+// POST /tts       { text } → Emirati speech (audio/wav) via Munsit (secret MUNSIT_API_KEY, optional var MUNSIT_VOICE)
 // GET  /          → health check
 
 const ALLOWED_ORIGINS = [
@@ -85,6 +86,24 @@ function clean(text) {
     .trim();
 }
 
+const MUNSIT_DEFAULT_VOICE = 'ar-uae-male-2'; // Saif (Emirati, male, warm)
+
+async function tts(request, env, origin) {
+if (origin && !ALLOWED_ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, origin);
+if (!env.MUNSIT_API_KEY) return json({ error: 'tts not configured' }, 503, origin);
+let b;
+try { b = await request.json(); } catch { return json({ error: 'bad json' }, 400, origin); }
+const text = clean(b.text).replace(/\s+/g, ' ').slice(0, 600);
+if (!text) return json({ error: 'no text' }, 400, origin);
+const r = await fetch('https://api.munsit.com/api/v1/text-to-speech/faseeh-v1-preview', {
+method: 'POST',
+headers: { 'x-api-key': env.MUNSIT_API_KEY, 'Content-Type': 'application/json' },
+body: JSON.stringify({ voice_id: env.MUNSIT_VOICE || MUNSIT_DEFAULT_VOICE, text, stability: 0.5, speed: 1.0, streaming: false, sample_rate: 24000, dialect: 'emirati' }),
+});
+if (!r.ok) return json({ error: 'tts failed', status: r.status }, 502, origin);
+return new Response(r.body, { status: 200, headers: { 'Content-Type': 'audio/wav', 'Cache-Control': 'no-store', ...cors(origin) } });
+}
+
 const RATING_KEYS = ['relevance', 'ease', 'dhafran', 'voice', 'support', 'mark'];
 
 async function saveFeedback(request, env, origin) {
@@ -143,7 +162,7 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
     const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
     if (request.method === 'GET' && path === '/feedback/summary') return summary(request, env, origin);
-    if (request.method === 'GET') return json({ ok: true, name: 'DHAFRAN AI', version: 'v7', feedback: !!env.FEEDBACK }, 200, origin);
+    if (request.method === 'GET') return json({ ok: true, name: 'DHAFRAN AI', version: 'v7', feedback: !!env.FEEDBACK, tts: !!env.MUNSIT_API_KEY }, 200, origin);
     if (request.method === 'POST' && path === '/feedback') return saveFeedback(request, env, origin);
     if (request.method !== 'POST') return json({ error: 'method' }, 405, origin);
     if (origin && !ALLOWED_ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, origin);
@@ -152,6 +171,8 @@ export default {
       const { success } = await env.RATE_LIMITER.limit({ key: request.headers.get('CF-Connecting-IP') || 'anon' });
       if (!success) return json({ reply: 'شوي شوي عليّ عيوني، انتظر دقيقة وجرّب مرة ثانية.' }, 429, origin);
     }
+
+    if (path === '/tts') return tts(request, env, origin);
 
     let body;
     try { body = await request.json(); } catch { return json({ error: 'bad json' }, 400, origin); }

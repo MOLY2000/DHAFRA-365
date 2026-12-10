@@ -1,6 +1,7 @@
 /* DHAFRA 365 V7 — DHAFRAN Natural Emirati Voice
- * Free, no paid APIs. Voice priority:
- *   1) Microsoft natural Emirati voices built into Edge (Hamdan / Fatima, ar-AE)
+ * Free. Voice priority:
+ *   0) Saif — real Emirati-dialect voice from Munsit (Abu Dhabi), served by the DHAFRAN worker
+ *   1) Microsoft natural Emirati voice built into Edge (Hamdan, ar-AE)
  *   2) any other natural ar-AE voice, then Gulf Arabic, then any Arabic voice
  * Spoken text is cleaned (no emojis, lists, links) and split into short phrases
  * so the voice sounds conversational and never cuts off mid-answer.
@@ -45,6 +46,7 @@
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let busy = false, enabled = false, last = welcome, rec = null, listening = false;
   let voices = [], chosen = { ar: null, en: null }, queue = [], speakingToken = 0;
+  let emiratiVoice = false, audio = null, audioCache = { text: '', url: '' };
 
   const status = t => { el('df-voice-status').textContent = t; };
   const norm = l => (l || '').toLowerCase().replace('_', '-');
@@ -96,7 +98,7 @@
   function isNaturalEmirati(v) { return !!v && score(v) >= 90; }
   function updateTip() {
     const tip = el('df-tip');
-    if (isNaturalEmirati(chosen.ar)) { tip.hidden = true; return; }
+    if (emiratiVoice || isNaturalEmirati(chosen.ar)) { tip.hidden = true; return; }
     const isEdge = /Edg\//.test(navigator.userAgent);
     const isWindows = /Windows/.test(navigator.userAgent);
     const edgeLink = isWindows && !isEdge
@@ -145,6 +147,7 @@
     speakingToken++;
     queue = [];
     if (synth) synth.cancel();
+    if (audio) { audio.pause(); audio = null; }
   }
   function stop() {
     stopSpeaking();
@@ -153,7 +156,41 @@
     el('df-mic').setAttribute('aria-pressed', 'false');
     el('df-mic').textContent = '🎙 تكلم';
   }
+  /* Saif — real Emirati-dialect voice (Munsit, Abu Dhabi) via the DHAFRAN worker */
+  async function speakEmirati(text, token) {
+    const clean = phrases(text).join(' ');
+    let url = audioCache.text === clean ? audioCache.url : '';
+    if (!url) {
+      status('ظفران يجهّز صوته…');
+      const r = await fetch(endpoint.replace(/\/$/, '') + '/tts', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: clean })
+      });
+      if (!r.ok) throw Error('tts ' + r.status);
+      const blob = await r.blob();
+      if (!blob.size) throw Error('empty audio');
+      if (audioCache.url) URL.revokeObjectURL(audioCache.url);
+      url = URL.createObjectURL(blob);
+      audioCache = { text: clean, url };
+    }
+    if (token !== speakingToken) return;
+    audio = new Audio(url);
+    audio.onended = () => status('');
+    status('ظفران يتكلم… 🇦🇪');
+    await audio.play();
+  }
+
   function speak(text) {
+    const arabic = /[\u0600-\u06ff]/.test(text);
+    if (arabic && emiratiVoice && endpoint) {
+      stopSpeaking();
+      const token = speakingToken;
+      speakEmirati(text, token).catch(() => { if (token === speakingToken) speakBrowser(text); });
+      return;
+    }
+    speakBrowser(text);
+  }
+
+  function speakBrowser(text) {
     if (!synth || !window.SpeechSynthesisUtterance) { status('الصوت غير مدعوم في هذا المتصفح.'); return; }
     stopSpeaking();
     const arabic = /[\u0600-\u06ff]/.test(text);
@@ -294,6 +331,10 @@
     b.onclick = () => ask(q);
     el('df-quick').append(b);
   });
+
+  if (endpoint) {
+    fetch(endpoint).then(r => r.json()).then(d => { emiratiVoice = !!d.tts; updateTip(); }).catch(() => {});
+  }
 
   if (synth) {
     loadVoices();
