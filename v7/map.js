@@ -93,15 +93,16 @@
     });
     const satGroup = L.layerGroup([sat, labels]).addTo(map);
     L.control.layers({ 'Satellite / قمر صناعي': satGroup, 'Street map / خارطة الطرق': osm }, null, { position: 'topright' }).addTo(map);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     L.control.scale({ imperial: false }).addTo(map);
     layer = L.layerGroup().addTo(map);
     draw();
     map.fitBounds(L.latLngBounds([...AREAS, ...LANDMARKS].map(x => x.ll)).pad(0.12));
-    map.on('popupopen', () => {});
   }
 
   const css = document.createElement('style');
   css.textContent = `
+    .map #realMap svg{width:auto;height:auto}
     #realMap{height:480px;border-radius:12px;z-index:0}
     .dm-pin span{display:flex;align-items:center;justify-content:center;border-radius:50%;border:3px solid #fff;color:#fff;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
     .dm-label{background:rgba(20,45,39,.85);color:#f4e6c5;border:0;font-weight:600;box-shadow:none}
