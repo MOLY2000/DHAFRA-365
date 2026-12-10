@@ -40,7 +40,7 @@
     if (!map) return;
     layer.clearLayers(); markers = {};
     AREAS.forEach(a => {
-      L.marker(a.ll, { icon: pinIcon('#245c48', '◉', 30), title: a.n[+isAr()] }).addTo(layer)
+      L.marker(a.ll, { icon: pinIcon('#245c48', '◉', 30), title: a.n[+isAr()], zIndexOffset: 1000 }).addTo(layer)
         .bindTooltip(a.n[+isAr()], { permanent: true, direction: 'top', offset: [0, -14], className: 'dm-label' })
         .bindPopup(`<b>${a.n[+isAr()]}</b><p>${a.d[+isAr()]}</p><button data-area="${a.area}" class="dm-btn">${t('Show experiences here', 'اعرض التجارب هنا')}</button> <a href="${gmaps(a.ll)}" target="_blank" rel="noopener">${t('Directions ↗', 'الاتجاهات ↗')}</a>`);
     });
