@@ -54,6 +54,7 @@
   function add(role, text) {
     const p = document.createElement('p');
     p.className = role;
+    p.dir = 'auto';   // English lines read left-to-right inside the RTL panel
     p.textContent = text;
     log.append(p);
     log.scrollTop = log.scrollHeight;
