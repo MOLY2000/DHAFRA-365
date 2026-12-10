@@ -16,7 +16,7 @@
   const PARTNERS = [
     {
       id: 'quad1', type: ['Quad bike rental', 'تأجير دراجات رباعية'], icon: '🏍️',
-      name: ['Dune Riders Liwa', 'دون رايدرز ليوا'], img: 'img/quad.jpg', ll: [22.995, 53.805], area: ['Near Tal Moreeb, Liwa', 'قرب تل مرعب، ليوا'], plan: 'commission',
+      name: ['Dune Riders Liwa', 'دون رايدرز ليوا'], img: 'img/quad.jpg?v=2', ll: [22.995, 53.805], area: ['Near Tal Moreeb, Liwa', 'قرب تل مرعب، ليوا'], plan: 'commission',
       note: ['Helmets, safety briefing and licensed guide included. Riders 16+.', 'خوذة وتعليمات سلامة ومرشد مرخّص. للأعمار 16 سنة فأكثر.'],
       items: [
         { id: 'q1', n: ['Quad bike · 1 hour', 'دراجة رباعية · ساعة'], p: 250 },
@@ -25,7 +25,7 @@
     },
     {
       id: 'quad2', type: ['Quad & buggy rental', 'تأجير رباعيات وبقي'], icon: '🚙',
-      name: ['Sahra Quad Hub', 'مركز صحراء للرباعيات'], img: 'img/buggy.jpg', ll: [23.625, 53.735], area: ['Madinat Zayed', 'مدينة زايد'], plan: 'annual',
+      name: ['Sahra Quad Hub', 'مركز صحراء للرباعيات'], img: 'img/buggy.jpg?v=2', ll: [23.625, 53.735], area: ['Madinat Zayed', 'مدينة زايد'], plan: 'annual',
       note: ['Family buggies for 2–4 people, sunset slots.', 'بقي عائلي لشخصين إلى أربعة، ومواعيد وقت الغروب.'],
       items: [
         { id: 'b1', n: ['Family buggy · 1 hour', 'بقي عائلي · ساعة'], p: 300 },
@@ -34,7 +34,7 @@
     },
     {
       id: 'dates', type: ['Local dates shop', 'محل تمور محلي'], icon: '🌴',
-      name: ['Liwa Palm Dates — family farm shop', 'تمور نخيل ليوا — محل مزرعة عائلية'], img: 'img/dates.jpg', ll: [23.118, 53.83], area: ['Mezaira\'a, Liwa', 'مزيرعة، ليوا'], plan: 'commission',
+      name: ['Liwa Palm Dates — family farm shop', 'تمور نخيل ليوا — محل مزرعة عائلية'], img: 'img/dates.jpg?v=2', ll: [23.118, 53.83], area: ['Mezaira\'a, Liwa', 'مزيرعة، ليوا'], plan: 'commission',
       note: ['Grown and packed by a Liwa farming family. Pick up or delivery.', 'من إنتاج وتعبئة أسرة مزارعة في ليوا. استلام أو توصيل.'],
       items: [
         { id: 'd1', n: ['Khalas dates box · 1 kg', 'صندوق تمر خلاص · 1 كغ'], p: 60 },
@@ -44,7 +44,7 @@
     },
     {
       id: 'camp', type: ['Desert camp company', 'شركة مخيمات'], icon: '⛺',
-      name: ['Najmat Al Dhafra Camps', 'مخيمات نجمة الظفرة'], img: 'img/camp.jpg', ll: [22.95, 54.05], area: ['Liwa desert', 'صحراء ليوا'], plan: 'annual',
+      name: ['Najmat Al Dhafra Camps', 'مخيمات نجمة الظفرة'], img: 'img/camp.jpg?v=2', ll: [22.95, 54.05], area: ['Liwa desert', 'صحراء ليوا'], plan: 'annual',
       note: ['Tent, dinner, campfire and stargazing. Licensed operator.', 'خيمة وعشاء وشبّة نار ومراقبة النجوم. مشغّل مرخّص.'],
       items: [
         { id: 'c1', n: ['Overnight desert camp · per person', 'مبيت في المخيم · للشخص'], p: 350 },

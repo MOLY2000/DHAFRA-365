@@ -108,7 +108,7 @@
     .dm-label{background:rgba(20,45,39,.85);color:#f4e6c5;border:0;font-weight:600;box-shadow:none}
     .dm-label:before{display:none}
     .dm-btn{padding:6px 10px;font-size:13px;margin-top:4px}
-    .dm-img{width:100%;border-radius:8px;margin-bottom:6px;display:block}
+    .dm-img{width:240px;height:150px;object-fit:cover;border-radius:8px;margin-bottom:6px;display:block}
     .dm-legend{display:flex;gap:16px;flex-wrap:wrap;padding:8px 4px 0;font-size:14px}
     .dm-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
     .leaflet-popup-content p{margin:6px 0}`;
