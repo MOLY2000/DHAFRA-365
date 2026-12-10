@@ -21,3 +21,6 @@ $('feedback').onsubmit=e=>{e.preventDefault();const record={version:'V7',tester:
 async function sendFeedback(record){try{const base=(window.DHAFRAN_ENDPOINT||'').replace(/\/$/,'');if(!base)return false;const r=await fetch(base+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)});const d=await r.json().catch(()=>({}));return r.ok&&d.stored===true}catch{return false}}
 function downloadTests(records){const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dhafra365-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 render();
+
+/* Tester links: ?t=T01 pre-fills the tester code so testers don't have to type it */
+(function(){const t=(new URLSearchParams(location.search).get('t')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,30);if(!t)return;const fill=()=>{const e=document.getElementById('tester');if(e&&!e.value)e.value=t};fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true})})();
