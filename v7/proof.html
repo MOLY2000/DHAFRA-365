@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DHAFRA 365 · Impact & Proof</title>
+<link rel="icon" href="../logo.png">
+<style>
+:root{--g:#245c48;--g2:#142d27;--sand:#f6f1e6;--card:#fff;--ink:#1f2a26;--mut:#5f6b64;--or:#d0662f;--gold:#b48a3c;--line:#e9dfca}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--sand);color:var(--ink)}
+a{color:var(--g)}
+header{background:linear-gradient(135deg,var(--g2),var(--g));color:#f4e6c5;padding:42px 24px 36px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header .wrap{padding:0}
+h1{font-size:40px;line-height:1.15;margin:6px 0 10px;color:#fff}
+header p{max-width:760px;font-size:18px;margin:0 0 18px}
+.kick{letter-spacing:.14em;font-size:12px;font-weight:700;color:#d9bc80}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{background:rgba(255,255,255,.12);color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;border:1px solid rgba(255,255,255,.25)}
+.links a.primary{background:#d9bc80;color:var(--g2);border-color:#d9bc80}
+section{padding:34px 0 6px}
+h2{font-size:26px;margin:0 0 6px;color:var(--g2)}
+.lead{color:var(--mut);margin:0 0 18px;max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 1px 0 var(--line)}
+.card h3{margin:4px 0 6px;font-size:18px}
+.ico{font-size:28px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef4f0;color:var(--g)}
+.tag.demo{background:#fdf0e3;color:#8a5a1c}
+.tag.ex{background:#f3e6e6;color:#8a2e2e}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--g);color:#fff;font-size:13px;letter-spacing:.02em}
+.num{font-weight:700;color:var(--g)}
+blockquote{margin:6px 0 0;padding:6px 12px;border-left:3px solid var(--gold);color:#3b463f;font-style:italic;background:#fbf7ee;border-radius:0 8px 8px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 0 var(--line)}
+.stat b{display:block;font-size:30px;color:var(--g2);line-height:1.1}
+.stat small{color:var(--mut)}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--g);margin-left:8px}
+.timeline li{position:relative;padding:0 0 14px 20px}
+.timeline li:before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--sand);border:3px solid var(--g)}
+.timeline b{color:var(--g2)}
+.timeline small{color:var(--mut)}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;counter-reset:s}
+.loop div{background:var(--card);border-radius:14px;padding:14px;position:relative;box-shadow:0 1px 0 var(--line)}
+.loop div:before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:-6px;background:var(--or);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.note{font-size:14px;color:var(--mut)}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
+@media(max-width:640px){h1{font-size:30px}table{font-size:14px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kick">TATWEER HACKATHON 2026 · TRACK 2: COMMUNITY · AL DHAFRA</div>
+    <h1>DHAFRA 365 — Impact &amp; Proof</h1>
+    <p>One visit, lasting impact: an Emirati-voiced AI guide and local marketplace that keeps the value of a visit to Al Dhafra inside the region, all year — not only in festival weeks.</p>
+    <div class="links">
+      <a class="primary" href="./">Open the live platform</a>
+      <a href="demo.mp4">Watch the 3-min demo</a>
+      <a href="https://github.com/MOLY2000/DHAFRA-365">GitHub repository</a>
+      <a href="https://github.com/MOLY2000/DHAFRA-365/commits/main">Commit history</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>The problem we chose</h2>
+  <p class="lead">Hundreds of thousands of people visit Al Dhafra every year, with Liwa International Festival as the peak. Most of the value leaves with the visitors: bookings go through platforms based elsewhere, small family businesses are hard to find, and there is little reason to come back outside the season.</p>
+</section>
+
+<section>
+  <h2>Who in Al Dhafra gains, and what they gain</h2>
+  <p class="lead">Every feature is tied to a group in the region and a concrete gain.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🌴</div><h3>Family businesses &amp; farms</h3><p>Listed next to official attractions, recommended by DHAFRAN, and booked in one basket. In our model the business keeps <b>95%+</b> of each booking (5% fee) or pays a flat annual plan — and gets visitors all year.</p><span class="tag demo">Demo partners today</span></div>
+    <div class="card"><div class="ico">🧑‍🤝‍🧑</div><h3>Young people of Al Dhafra</h3><p>The Ambassador programme and featured filming spots turn local storytelling into partner-funded rewards; DHAFRAN speaks their dialect and points visitors to local hosts and creators.</p><span class="tag demo">Demo rewards</span></div>
+    <div class="card"><div class="ico">🧳</div><h3>Visitors</h3><p>One trusted place: an AI guide that understands Gulf, Iraqi and English messages and answers in Emirati dialect, a real map, a day plan ordered by time, and booking requests to local partners.</p><span class="tag">Live</span></div>
+    <div class="card"><div class="ico">🏰</div><h3>The region &amp; its heritage</h3><p>Forts, farms and stories are surfaced year-round; "Leave Your Mark" turns a visit into a small contribution; ambassadors' videos bring new visitors back next season at no ad cost.</p><span class="tag">Live</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>How value stays in the region</h2>
+  <div class="loop">
+    <div><b>Discover</b><br>DHAFRAN and the DARE engine rank experiences by interest and <i>local impact</i>.</div>
+    <div><b>Plan</b><br>"Plan my day" orders stops by time with drive estimates — sunset at Moreeb last, the camp after dark.</div>
+    <div><b>Book local</b><br>Camp, quad ride and dates in one basket, sent to local partners.</div>
+    <div><b>Give back</b><br>Leave Your Mark and the Impact Passport record what each visit contributed.</div>
+    <div><b>Return &amp; inspire</b><br>Ambassadors film a featured spot, share it, and unlock a next-season reward.</div>
+  </div>
+</section>
+
+<section>
+  <h2>What works today</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Status</th><th>What it proves</th></tr></thead>
+    <tbody>
+      <tr><td><b>DHAFRAN AI guide</b> (Cloudflare Workers AI, Llama models)</td><td><span class="tag">Live</span></td><td>Understands Gulf, Iraqi and English messages; replies in Emirati dialect; short spoken answers; no invented prices; orders multi-stop days by time.</td></tr>
+      <tr><td><b>Saif — real Emirati male voice</b> (Munsit TTS, Abu Dhabi)</td><td><span class="tag">Live</span></td><td>Arabic replies are spoken in a natural Emirati voice; browser voice as fallback.</td></tr>
+      <tr><td><b>Plan my day</b></td><td><span class="tag">Live</span></td><td>Sunset calculated for the chosen date in Liwa; daylight stops in shortest order; route drawn on the map and opened in Google Maps.</td></tr>
+      <tr><td><b>Real map</b> (satellite + OpenStreetMap)</td><td><span class="tag">Live</span></td><td>Real coordinates for Liwa, Madinat Zayed, Al Mirfa, Ruwais, Dalma, Moreeb Dune and forts, with directions.</td></tr>
+      <tr><td><b>Local partners marketplace</b></td><td><span class="tag demo">Demo data</span></td><td>One-basket booking requests; annual plan vs 5% fee; partner calculator with break-even.</td></tr>
+      <tr><td><b>Al Dhafra Ambassador</b></td><td><span class="tag demo">Demo rewards</span></td><td>Featured filming spots, respectful-filming consent, reward code for next season.</td></tr>
+      <tr><td><b>Leave Your Mark · Impact Passport</b></td><td><span class="tag">Live</span></td><td>Visitors draft a contribution and see their impact.</td></tr>
+      <tr><td><b>Built-in tester feedback</b> (Cloudflare KV)</td><td><span class="tag">Live</span></td><td>Anonymous, consented ratings stored with time stamps; now also records whether Saif's voice actually played, chat turns and planner use.</td></tr>
+      <tr><td><b>Market landscape</b></td><td><span class="tag">Live</span></td><td>15+ competitors reviewed; DHAFRA 365 positioned as a local layer that complements official channels.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof it works: real testers</h2>
+  <p class="lead">Real people on their own devices, with anonymous tester codes and consent. Ratings are 1–5.</p>
+  <div class="stats">
+    <div class="stat"><b>2</b><small>real testers counted (visitor + resident)</small></div>
+    <div class="stat"><b>5.0</b><small>average: relevance, ease, DHAFRAN</small></div>
+    <div class="stat"><b>4.5</b><small>average: likely to support a local business</small></div>
+    <div class="stat"><b>9</b><small>discoveries saved by testers</small></div>
+  </div>
+  <table>
+    <thead><tr><th>Tester</th><th>Device</th><th>Ratings</th><th>What they said · what we did</th></tr></thead>
+    <tbody>
+      <tr><td><b>03</b><br>Visitor<br><small>10 Dec</small></td><td>Laptop, Chrome</td><td>Relevance 5 · Ease 5 · DHAFRAN 5 · Voice 5 · Local support 4</td><td><blockquote>"Link it to local businesses — e.g. book a camp from the platform, with all essentials in one trusted place."</blockquote><b>Change:</b> built the local partners marketplace and one-basket booking the same day.</td></tr>
+      <tr><td><b>2</b><br>Resident<br><small>10 Dec</small></td><td>iPhone, Safari</td><td>All 5/5 · saved 7 discoveries</td><td><blockquote>"No problems, the site is complete and everything is easy, especially bookings and choosing."</blockquote>Tested after the booking feature shipped — confirms the change worked.</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Records we did not count, for transparency:</b> two system checks run by the team, one duplicate submission (tester 2 pressed send twice), and two records from code T01 — the first states it was written by an AI on the tester's behalf, so neither T01 record is counted. An idea from it (order stops by time, sunset last) was still useful and is now built into "Plan my day" and DHAFRAN.</p>
+  <p class="note"><b>Honest gap:</b> tester 03 did not switch the voice on, so voice ratings are not yet conclusive. New feedback now records whether Saif's voice actually played, so the next round gives a measured answer.</p>
+</section>
+
+<section>
+  <h2>How we built it — from V3 to V7</h2>
+  <p class="lead">All code was written during the hackathon; every step is in the <a href="https://github.com/MOLY2000/DHAFRA-365/commits/main">public commit history</a>.</p>
+  <ul class="timeline">
+    <li><b>9 Dec · V3</b> — community prototype: discovery map, local market, Leave Your Mark, Impact Passport. <small>(Check-in 2)</small></li>
+    <li><b>10 Dec · V4–V5</b> — working core and DHAFRAN, connected to a live AI backend on Cloudflare.</li>
+    <li><b>10 Dec · V6–V7</b> — voice; then one real Emirati male voice (Saif) and stricter dialect rules (no invented prices, short spoken replies).</li>
+    <li><b>10 Dec</b> — tester links and stored feedback; first two real testers.</li>
+    <li><b>10 Dec</b> — from tester 03's feedback: local partners marketplace, real satellite map, Al Dhafra Ambassador.</li>
+    <li><b>14 Dec</b> — market landscape (15+ competitors), 3-minute demo video, Milestone 3 submitted.</li>
+    <li><b>14 Dec</b> — "Plan my day" (time-aware route, sunset last), DHAFRAN time-ordering rule, measurable voice evidence.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sustainability: the business model</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Option A</span><h3>5% per confirmed booking</h3><p>No upfront cost for small businesses. The visitor pays the listed price; the partner keeps 95%.</p></div>
+    <div class="card"><span class="tag">Option B</span><h3>AED 1,800 per year</h3><p>0% commission, featured listing and recommendation by DHAFRAN. Break-even vs Option A: about <b>10 bookings a month</b> at an average AED 300.</p></div>
+    <div class="card"><span class="tag">For visitors</span><h3>Free</h3><p>Partner fees and rewards keep the platform free to visitors; ambassador rewards are funded by partners as marketing.</p></div>
+  </div>
+  <p class="note">Prices are illustrative for the pilot and will be validated with Al Dhafra businesses.</p>
+</section>
+
+<section>
+  <h2>Limits and next steps</h2>
+  <div class="grid">
+    <div class="card"><h3>Now</h3><p>Partners, prices and rewards are demo; no payments are taken; drive times are estimates.</p></div>
+    <div class="card"><h3>Next</h3><p>Onboard the first real Liwa farm or camp; run a second test round with measured voice use; add a local business owner as tester.</p></div>
+    <div class="card"><h3>Pilot</h3><p>Liwa first, then Madinat Zayed, Al Mirfa and Dalma; offer verified listings to official channels such as Experience Abu Dhabi and the Liwa festival app.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Stack and cost</h2>
+  <p class="lead">Zero running cost for the prototype: GitHub Pages (site), Cloudflare Workers + Workers AI free tier (DHAFRAN), Cloudflare KV (feedback), Munsit (Emirati voice), Leaflet with Esri satellite imagery and OpenStreetMap (map).</p>
+</section>
+
+</main>
+<footer class="wrap">DHAFRA 365 · Team ظفرة 365 · Tatweer Hackathon 2026 · Partner photos in the platform are AI-generated illustrations.</footer>
+</body>
+</html>

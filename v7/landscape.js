@@ -87,6 +87,9 @@
       test ? nav.insertBefore(a, test) : nav.append(a);
     }
     a.textContent = t('Competitors', 'المنافسون');
+    let p = $('navProof');
+    if (!p) { p = document.createElement('a'); p.id = 'navProof'; p.href = 'proof.html'; nav.append(p); }
+    p.textContent = t('Impact & proof', 'الأثر والإثباتات');
   }
 
   const cell = v => `<td class="${v === '✓' ? 'ls-y' : v === '✗' ? 'ls-n' : 'ls-p'}">${v}</td>`;

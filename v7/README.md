@@ -19,6 +19,12 @@ The schematic map is replaced by a Leaflet map with free Esri satellite imagery 
 ## Al Dhafra Ambassador (demo)
 Visitors film a 15–60 s video at a featured spot (Moreeb Dune, Mezaira'a Fort, Al Mirfa coast, Dalma Island), post it with #DHAFRA365, and submit the link to unlock a next-season reward (Explorer: 10% partner discount; Storyteller: 3 videos or 5,000+ views → 15% + Ambassador Evening invitation). Rewards are illustrative, partner-funded marketing, issued after partner verification in the pilot. Partner and ambassador photos are AI-generated illustrations.
 
+## Impact & proof
+One page for judges: who in Al Dhafra gains and what, real tester results, changes made from feedback, V3→V7 timeline and the business model: https://moly2000.github.io/DHAFRA-365/v7/proof.html
+
+## Plan my day
+Time-aware day planner: sunset calculated for the chosen date in Liwa (NOAA formula), daylight stops in shortest order from the start point, Moreeb Dune timed for sunset, the camp after dark, estimated drive times, route on the map and in Google Maps. DHAFRAN follows the same ordering rule.
+
 ## Market landscape: competitors and how DHAFRA 365 differs
 Researched 14 Dec 2026 from public sources. We reviewed 15+ apps, platforms and programmes serving visitors to Abu Dhabi and Al Dhafra. Each covers part of the journey; none keeps the value of a visit inside Al Dhafra after the season.
 
