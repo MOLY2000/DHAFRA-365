@@ -176,6 +176,7 @@
     if (token !== speakingToken) return;
     audio = new Audio(url);
     audio.onended = () => status('');
+    audio.onplaying = () => { const S = (window.DHAFRA_STATS = window.DHAFRA_STATS || {}); S.saifPlays = (S.saifPlays || 0) + 1; };
     status('ظفران يتكلم… 🇦🇪');
     await audio.play();
   }
@@ -226,6 +227,7 @@
     el('df-form').querySelector('button').disabled = true;
     status('ظفران يفكر…');
     history.push({ role: 'user', content: q });
+    { const S = (window.DHAFRA_STATS = window.DHAFRA_STATS || {}); S.chatTurns = (S.chatTurns || 0) + 1; }
     try {
       const r = await fetch(endpoint, {
         method: 'POST',
