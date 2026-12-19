@@ -13,6 +13,9 @@ Live: https://moly2000.github.io/DHAFRA-365/v7/
 ## Local Partners Marketplace (demo)
 Responding to tester feedback ("let me book a camp from the platform, with everything in one trusted place"), V7 adds a **Partners** section: demo quad-bike rentals, a family dates shop and a desert camp company. Visitors add items to one trip basket and send booking requests (no payments). The section shows the business model — a 5% commission per confirmed booking or an 1,800 AED annual partner plan — how much of each booking stays with local businesses, and a partner calculator with break-even. All partners, prices and plans are illustrative and to be validated with Al Dhafra businesses.
 
+## First real local partner: Al Kristala Farm (مزرعة الكريستالة)
+A local Al Dhafra farm producing premium dates, date syrup (dibs) and Sidr honey agreed to join DHAFRA 365 as its first real partner and shared its products and prices, now listed in the platform's partners section. Proof: [proof/partner-crystal-farm](../proof/partner-crystal-farm/README.md).
+
 ## Real map
 The schematic map is replaced by a Leaflet map with free Esri satellite imagery and OpenStreetMap, real coordinates for Al Dhafra places (OpenStreetMap/Nominatim), demo partner pins (approximate), and Google Maps directions links.
 
@@ -48,7 +51,7 @@ Researched 14 Dec 2026 from public sources. We reviewed 15+ apps, platforms and 
 
 **Position:** a local layer that complements official channels — DHAFRA 365 can feed verified Liwa businesses, spots and stories into Experience Abu Dhabi and the Liwa festival app, and keep visitors connected after the festival.
 
-**Honest risks:** official players are stronger in data and reach (we partner rather than compete); Emirati voice AI such as Munsit and Falcon-Emirati is available to everyone (our edge is the full loop: dialect + local booking + impact + returning ambassadors); partners and prices are still demo (next step: onboard the first real Liwa businesses before demo day).
+**Honest risks:** official players are stronger in data and reach (we partner rather than compete); Emirati voice AI such as Munsit and Falcon-Emirati is available to everyone (our edge is the full loop: dialect + local booking + impact + returning ambassadors); one real partner has joined (Al Kristala Farm) and the others are still demo (next step: onboard more Al Dhafra businesses).
 
 Sources: [Ask Abu Dhabi](https://visitabudhabi.ae/en/plan-your-trip/essential-info/ask-abu-dhabi) · [Liwa festival app](https://www.khaleejtimes.com/travel/uae-attractions/abu-dhabi-liwa-international-festival-2026-start-official-app) · [Emirates NBD AI Travel Assistant](https://www.zawya.com/en/press-release/companies-news/emirates-nbd-elevates-customer-travel-experience-with-launch-of-uaes-first-bank-led-ai-travel-assistant-in-collaboration-with-visa-and-tripadvisor-1509819) · [Tripy](https://www.timesofai.com/press-release/tripy-launches-the-worlds-first-ai-native-platform-for-travel-events-and-city-intelligence/) · [eZad](https://www.mediaoffice.abudhabi/en/economy/adafsa-and-agthia-group-announce-the-results-of-date-trading-markets-launched-to-support-uae-date-farmers/) · [Landscaper, Smart Palm](https://en.aletihad.ae/news/culture/4680844/) · [Dubai Invite](https://www.propertyfinder.ae/blog/?p=214717) · [Munsit Emirati](https://mena.entrepreneur.com/technology/cntxt-ai-introduces-munsit-emirati-tts-the-most-accurate/504199) · [Falcon-Emirati](https://www.zawya.com/en/press-release/companies-news/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-for-speech-and-visual-text-understanding-1523900)
 

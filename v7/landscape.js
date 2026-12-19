@@ -127,7 +127,7 @@
           <ul class="ls-risks">
             <li><b>${t('Official players are stronger in data and reach.', 'الجهات الرسمية أقوى منا في البيانات والانتشار.')}</b> ${t('We position as a partner and can plug our local listings into their channels.', 'نقدّم أنفسنا كشريك، ويمكن ربط قوائمنا المحلية بقنواتهم.')}</li>
             <li><b>${t('Emirati voice AI is available to everyone (e.g. Munsit, Falcon-Emirati).', 'تقنيات الصوت واللهجة الإماراتية متاحة للجميع (مثل Munsit وFalcon-Emirati).')}</b> ${t('Our edge is the loop: dialect + local booking + impact + returning ambassadors.', 'ميزتنا هي الحلقة كاملة: اللهجة + الحجز المحلي + الأثر + الزائر الذي يعود سفيراً.')}</li>
-            <li><b>${t('Partners and prices are still demo.', 'الشركاء والأسعار ما زالت تجريبية.')}</b> ${t('Next step: onboard the first real Liwa businesses before demo day.', 'الخطوة القادمة: ضم أول مشاريع حقيقية من ليوا قبل يوم العرض.')}</li>
+            <li><b>${t('Most partners are still demo.', 'أغلب الشركاء ما زالوا تجريبيين.')}</b> ${t('The first real partner, Al Kristala Farm, has joined with real products and prices; next we onboard more Al Dhafra businesses.', 'انضم أول شريك حقيقي، مزرعة الكريستالة، بمنتجات وأسعار حقيقية؛ والخطوة القادمة ضم مشاريع أخرى من الظفرة.')}</li>
           </ul>
         </div>
       </div>

@@ -47,6 +47,8 @@ blockquote{margin:6px 0 0;padding:6px 12px;border-left:3px solid var(--gold);col
 .loop div{background:var(--card);border-radius:14px;padding:14px;position:relative;box-shadow:0 1px 0 var(--line)}
 .loop div:before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:-6px;background:var(--or);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
 .note{font-size:14px;color:var(--mut)}
+.pp{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:18px;align-items:center}
+@media(max-width:640px){.pp{grid-template-columns:1fr}}
 footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 @media(max-width:640px){h1{font-size:30px}table{font-size:14px}th,td{padding:8px}}
 </style>
@@ -77,7 +79,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
   <h2>Who in Al Dhafra gains, and what they gain</h2>
   <p class="lead">Every feature is tied to a group in the region and a concrete gain.</p>
   <div class="grid">
-    <div class="card"><div class="ico">🌴</div><h3>Family businesses &amp; farms</h3><p>Listed next to official attractions, recommended by DHAFRAN, and booked in one basket. In our model the business keeps <b>95%+</b> of each booking (5% fee) or pays a flat annual plan — and gets visitors all year.</p><span class="tag demo">Demo partners today</span></div>
+    <div class="card"><div class="ico">🌴</div><h3>Family businesses &amp; farms</h3><p>Listed next to official attractions, recommended by DHAFRAN, and booked in one basket. In our model the business keeps <b>95%+</b> of each booking (5% fee) or pays a flat annual plan — and gets visitors all year.</p><span class="tag">1 real partner</span> <span class="tag demo">+ demo partners</span></div>
     <div class="card"><div class="ico">🧑‍🤝‍🧑</div><h3>Young people of Al Dhafra</h3><p>The Ambassador programme and featured filming spots turn local storytelling into partner-funded rewards; DHAFRAN speaks their dialect and points visitors to local hosts and creators.</p><span class="tag demo">Demo rewards</span></div>
     <div class="card"><div class="ico">🧳</div><h3>Visitors</h3><p>One trusted place: an AI guide that understands Gulf, Iraqi and English messages and answers in Emirati dialect, a real map, a day plan ordered by time, and booking requests to local partners.</p><span class="tag">Live</span></div>
     <div class="card"><div class="ico">🏰</div><h3>The region &amp; its heritage</h3><p>Forts, farms and stories are surfaced year-round; "Leave Your Mark" turns a visit into a small contribution; ambassadors' videos bring new visitors back next season at no ad cost.</p><span class="tag">Live</span></div>
@@ -104,7 +106,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
       <tr><td><b>Saif — real Emirati male voice</b> (Munsit TTS, Abu Dhabi)</td><td><span class="tag">Live</span></td><td>Arabic replies are spoken in a natural Emirati voice; browser voice as fallback.</td></tr>
       <tr><td><b>Plan my day</b></td><td><span class="tag">Live</span></td><td>Sunset calculated for the chosen date in Liwa; daylight stops in shortest order; route drawn on the map and opened in Google Maps.</td></tr>
       <tr><td><b>Real map</b> (satellite + OpenStreetMap)</td><td><span class="tag">Live</span></td><td>Real coordinates for Liwa, Madinat Zayed, Al Mirfa, Ruwais, Dalma, Moreeb Dune and forts, with directions.</td></tr>
-      <tr><td><b>Local partners marketplace</b></td><td><span class="tag demo">Demo data</span></td><td>One-basket booking requests; annual plan vs 5% fee; partner calculator with break-even.</td></tr>
+      <tr><td><b>Local partners marketplace</b></td><td><span class="tag">1 real partner</span> <span class="tag demo">+ demo</span></td><td>Al Kristala Farm listed with its real products, photos and prices; one-basket booking requests; annual plan vs 5% fee; partner calculator with break-even.</td></tr>
       <tr><td><b>Al Dhafra Ambassador</b></td><td><span class="tag demo">Demo rewards</span></td><td>Featured filming spots, respectful-filming consent, reward code for next season.</td></tr>
       <tr><td><b>Leave Your Mark · Impact Passport</b></td><td><span class="tag">Live</span></td><td>Visitors draft a contribution and see their impact.</td></tr>
       <tr><td><b>Built-in tester feedback</b> (Cloudflare KV)</td><td><span class="tag">Live</span></td><td>Anonymous, consented ratings stored with time stamps; now also records whether Saif's voice actually played, chat turns and planner use.</td></tr>
@@ -134,6 +136,19 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 </section>
 
 <section>
+  <h2>Proof of partnership: a real Al Dhafra business</h2>
+  <div class="card pp">
+    <img src="img/partners/crystal_dates.jpg?v=1" alt="Al Kristala Farm premium dates" style="width:100%;border-radius:12px">
+    <div>
+      <span class="tag">Real local partner · pilot</span>
+      <h3>Al Kristala Farm · Crystal Dates (مزرعة الكريستالة)</h3>
+      <p>A local farm producing premium dates, date syrup (dibs) and Sidr honey. After the team explained DHAFRA 365, the owner agreed by phone to join and sent his logo, product photos and prices for the listing (dates boxes AED 30–45, dibs AED 45, Sidr honey AED 60–200). He said the platform would strongly support his business, improve the visitor experience and introduce visitors to the region's farms, products and culture.</p>
+      <p><a href="https://github.com/MOLY2000/DHAFRA-365/tree/main/proof/partner-crystal-farm">See the partnership proof in the repository</a> · <a href="./#partners">See the listing</a> · <a href="https://www.instagram.com/crystal_dates/">@crystal_dates</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
   <h2>How we built it — from V3 to V7</h2>
   <p class="lead">All code was written during the hackathon; every step is in the <a href="https://github.com/MOLY2000/DHAFRA-365/commits/main">public commit history</a>.</p>
   <ul class="timeline">
@@ -144,6 +159,7 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
     <li><b>10 Dec</b> — from tester 03's feedback: local partners marketplace, real satellite map, Al Dhafra Ambassador.</li>
     <li><b>14 Dec</b> — market landscape (15+ competitors), 3-minute demo video, Milestone 3 submitted.</li>
     <li><b>14 Dec</b> — "Plan my day" (time-aware route, sunset last), DHAFRAN time-ordering rule, measurable voice evidence.</li>
+    <li><b>14–19 Dec</b> — first real local partner: Al Kristala Farm agreed to join and shared its products and prices; listed on the platform.</li>
   </ul>
 </section>
 
@@ -160,8 +176,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 <section>
   <h2>Limits and next steps</h2>
   <div class="grid">
-    <div class="card"><h3>Now</h3><p>Partners, prices and rewards are demo; no payments are taken; drive times are estimates.</p></div>
-    <div class="card"><h3>Next</h3><p>Onboard the first real Liwa farm or camp; run a second test round with measured voice use; add a local business owner as tester.</p></div>
+    <div class="card"><h3>Now</h3><p>One real partner (Al Kristala Farm); the other partners, prices and rewards are demo; no payments are taken; drive times are estimates.</p></div>
+    <div class="card"><h3>Next</h3><p>Onboard more Al Dhafra farms, camps and family businesses; run a second test round with measured voice use; add local business owners as testers.</p></div>
     <div class="card"><h3>Pilot</h3><p>Liwa first, then Madinat Zayed, Al Mirfa and Dalma; offer verified listings to official channels such as Experience Abu Dhabi and the Liwa festival app.</p></div>
   </div>
 </section>

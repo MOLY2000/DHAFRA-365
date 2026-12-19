@@ -9,11 +9,28 @@
   const $ = id => document.getElementById(id);
 
   const PLANS = {
+    pilot: { label: ['Pilot partner', 'شريك المرحلة التجريبية'] },
     annual: { fee: 1800, label: ['Annual partner plan', 'اشتراك سنوي'] },
     commission: { rate: 0.05, label: ['5% per booking', '5% على كل حجز'] }
   };
 
   const PARTNERS = [
+    {
+      id: 'crystal', real: true, type: ['Local farm · dates, date syrup & Sidr honey', 'مزرعة محلية · تمور ودبس وعسل سدر'], icon: '💎',
+      name: ['Al Kristala Farm · Crystal Dates', 'مزرعة الكريستالة'], area: ['Al Dhafra', 'الظفرة'], plan: 'pilot',
+      imgs: ['img/partners/crystal_dates.jpg?v=1', 'img/partners/crystal_dibs.jpg?v=1', 'img/partners/crystal_honey.jpg?v=1', 'img/partners/crystal_logo.jpg?v=1'],
+      ig: 'https://www.instagram.com/crystal_dates/', wa: 'https://wa.me/971508287087',
+      note: ['A local family farm producing premium dates, date syrup (dibs) and Sidr honey. The owner agreed to join DHAFRA 365 as its first real partner, and shared his products and prices for the platform.',
+        'مزرعة محلية لإنتاج التمور الفاخرة والدبس وعسل السدر. وافق صاحبها على الانضمام إلى ظفرة 365 كأول شريك حقيقي، وشارك منتجاته وأسعاره للمنصة.'],
+      items: [
+        { id: 'k1', n: ['Premium dates · small box', 'تمور فاخرة · علبة صغيرة'], p: 30, x: true },
+        { id: 'k2', n: ['Premium dates · large box', 'تمور فاخرة · علبة كبيرة'], p: 45, x: true },
+        { id: 'k3', n: ['Premium date syrup (dibs) · bottle', 'دبس فاخر · عبوة'], p: 45 },
+        { id: 'k4', n: ['Sidr honey · ¼ kg', 'عسل سدر · ربع كيلو'], p: 60 },
+        { id: 'k5', n: ['Sidr honey · ½ kg', 'عسل سدر · نصف كيلو'], p: 100 },
+        { id: 'k6', n: ['Sidr honey · 1 kg', 'عسل سدر · كيلو'], p: 200 }
+      ]
+    },
     {
       id: 'quad1', type: ['Quad bike rental', 'تأجير دراجات رباعية'], icon: '🏍️',
       name: ['Dune Riders Liwa', 'دون رايدرز ليوا'], img: 'img/quad.jpg?v=2', ll: [22.995, 53.805], area: ['Near Tal Moreeb, Liwa', 'قرب تل مرعب، ليوا'], plan: 'commission',
@@ -92,8 +109,7 @@
     const s = section();
     s.innerHTML = `
       <h2>${t('Local partners · book everything in one place', 'شركاء الظفرة · احجز كل شيء من مكان واحد')}</h2>
-      <p class="notice">${t('Demo partners: names, prices and plans are illustrative. Booking requests are not payments — partners confirm availability directly.',
-        'شركاء تجريبيون: الأسماء والأسعار والخطط توضيحية. طلب الحجز ليس دفعاً، والشريك يؤكد التوفر مباشرة.')}</p>
+      <p class="notice">${t('First real partner: Al Kristala Farm (real products and prices). The other partners are demo examples. Booking requests are not payments — partners confirm availability directly.', 'أول شريك حقيقي: مزرعة الكريستالة (منتجات وأسعار حقيقية). باقي الشركاء أمثلة تجريبية. طلب الحجز ليس دفعاً، والشريك يؤكد التوفر مباشرة.')}</p>
       <div class="pt-grid">${PARTNERS.map(card).join('')}</div>
       <div class="card pt-basket" id="ptBasket"></div>
       <h3 class="pt-h">${t('Everyone wins', 'الكل مستفيد')}</h3>
@@ -117,6 +133,7 @@
         <small>${t('Illustrative pricing for the pilot; to be validated with Al Dhafra businesses.', 'أسعار توضيحية للمرحلة التجريبية، وسيتم التحقق منها مع مشاريع الظفرة.')}</small>
       </div>`;
     s.querySelectorAll('[data-map]').forEach(b => b.onclick = () => window.DHAFRA_MAP && window.DHAFRA_MAP.focus(b.dataset.map));
+    s.querySelectorAll('[data-thumb]').forEach(im => im.onclick = () => { const m = s.querySelector(`[data-main="${im.dataset.thumb}"]`); if (m) m.src = im.dataset.src; s.querySelectorAll(`[data-thumb="${im.dataset.thumb}"]`).forEach(x => x.classList.toggle('on', x === im)); });
     s.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { basket.set(b.dataset.add, (basket.get(b.dataset.add) || 0) + 1); renderBasket(); });
     $('ptN').oninput = $('ptV').oninput = calc;
     renderBasket();
@@ -126,6 +143,7 @@
 
   function card(pr) {
     const plan = PLANS[pr.plan];
+    if (pr.real) return realCard(pr, plan);
     return `<article class="card pt-card">
       ${pr.img ? `<figure class="pt-fig"><img src="${pr.img}" alt="${pr.type[+isAr()]}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${t('AI-generated illustrative image', 'صورة توضيحية مولّدة بالذكاء الاصطناعي')}</figcaption></figure>` : ''}
       <div class="pt-top"><span class="pt-ico">${pr.icon}</span><span class="tag">${t('Demo partner', 'شريك تجريبي')} · ${plan.label[+isAr()]}</span></div>
@@ -134,6 +152,20 @@
       <p>${pr.note[+isAr()]}</p>
       <button class="pt-map" data-map="${pr.id}">📍 ${t('Show on map', 'اعرضه على الخارطة')}</button>
       <ul class="pt-items">${pr.items.map(it => `<li><span>${it.n[+isAr()]}</span><b>${it.p} AED</b><button data-add="${it.id}" aria-label="${t('Add', 'أضف')} ${it.n[+isAr()]}">+ ${t('Add', 'أضف')}</button></li>`).join('')}</ul>
+    </article>`;
+  }
+
+  function realCard(pr, plan) {
+    return `<article class="card pt-card pt-real">
+      <figure class="pt-fig pt-gal"><img src="${pr.imgs[0]}" alt="${pr.name[+isAr()]}" loading="lazy" data-main="${pr.id}"><figcaption>${t('Photos provided by the farm', 'صور من المزرعة')}</figcaption></figure>
+      <div class="pt-thumbs">${pr.imgs.map((u, i) => `<img src="${u}" alt="" loading="lazy" data-thumb="${pr.id}" data-src="${u}"${i === 0 ? ' class="on"' : ''}>`).join('')}</div>
+      <div class="pt-top"><span class="pt-ico">${pr.icon}</span><span class="tag pt-realtag">✓ ${t('Real local partner', 'شريك محلي حقيقي')} · ${plan.label[+isAr()]}</span></div>
+      <h3>${pr.name[+isAr()]}</h3>
+      <small>${pr.type[+isAr()]} · ${pr.area[+isAr()]}</small>
+      <p>${pr.note[+isAr()]}</p>
+      <div class="actions pt-links"><a href="${pr.ig}" target="_blank" rel="noopener">📷 Instagram · crystal_dates</a><a href="${pr.wa}" target="_blank" rel="noopener">💬 ${t('Order on WhatsApp', 'اطلب عبر واتساب')}</a></div>
+      <ul class="pt-items">${pr.items.map(it => `<li><span>${it.n[+isAr()]}${it.x ? `<br><small>${t('excl. VAT & delivery', 'غير شامل الضريبة والتوصيل')}</small>` : ''}</span><b>${it.p} AED</b><button data-add="${it.id}" aria-label="${t('Add', 'أضف')} ${it.n[+isAr()]}">+ ${t('Add', 'أضف')}</button></li>`).join('')}</ul>
+      <small class="muted">${t('Prices shared by the farm, December 2026.', 'الأسعار كما أرسلتها المزرعة، ديسمبر 2026.')}</small>
     </article>`;
   }
 
@@ -183,6 +215,11 @@
     .pt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:15px}
 .pt-fig{margin:-20px -20px 12px;position:relative}.pt-fig img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:15px 15px 0 0;display:block}.pt-fig figcaption{position:absolute;bottom:6px;inset-inline-start:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px}
     .pt-map{background:transparent;color:#245c48;border:1px solid #245c48;padding:5px 10px;font-size:13px}.pt-map:hover{background:#eef4f0}
+    .pt-real{border:2px solid #245c48;grid-column:1/-1}
+    .pt-realtag{background:#245c48!important;color:#fff!important}
+    .pt-thumbs{display:flex;gap:6px;margin:-4px 0 10px}.pt-thumbs img{width:64px;height:44px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.6;border:2px solid transparent}.pt-thumbs img.on{opacity:1;border-color:#245c48}
+    .pt-links a{font-weight:600;color:#245c48;background:#eef4f0;padding:6px 12px;border-radius:999px;text-decoration:none}
+    @media(min-width:760px){.pt-real{display:grid;grid-template-columns:minmax(300px,1.1fr) 1fr;column-gap:20px}.pt-real>.pt-gal{grid-row:1/span 8;margin-block:-20px;margin-inline:-20px 0;height:calc(100% + 40px)}.pt-real>.pt-gal img{height:100%;aspect-ratio:auto;border-radius:0;border-start-start-radius:15px;border-end-start-radius:15px}.pt-real>.pt-thumbs{grid-column:2}}
     .pt-card .pt-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
     .pt-ico{font-size:28px}
     .pt-items{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
