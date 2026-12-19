@@ -53,8 +53,13 @@
       markers[p.id] = L.marker(p.ll, { icon: pinIcon('#d0662f', p.icon, 30), title: p.name[+isAr()] }).addTo(layer)
         .bindPopup(`${p.img ? `<img src="${p.img}" alt="" class="dm-img">` : ''}<b>${p.name[+isAr()]}</b><br><small>${p.type[+isAr()]} · ${t('Demo partner · approximate location', 'شريك تجريبي · موقع تقريبي')}</small><p><a href="#partners">${t('Book via DHAFRA 365', 'احجز عبر ظفرة 365')}</a> · <a href="${gmaps(p.ll)}" target="_blank" rel="noopener">${t('Directions ↗', 'الاتجاهات ↗')}</a></p>`, { maxWidth: 260 });
     });
+    const RL = window.DHAFRA_RAIL;
+    if (RL) Object.entries(RL.RAIL.stations).forEach(([k, st]) => {
+      markers['st_' + k] = L.marker(st.ll, { icon: pinIcon('#2b3a67', '🚆', 28), title: st.n[+isAr()], zIndexOffset: 500 }).addTo(layer)
+        .bindPopup(`<b>${st.n[+isAr()]}</b><br><small>${t('Etihad Rail passenger station', 'محطة ركاب قطار الاتحاد')}${st.exact ? '' : t(' · approximate pin', ' · موقع تقريبي')}</small><p><a href="#rail">${t('Train times', 'مواعيد القطار')}</a> · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(st.q)}" target="_blank" rel="noopener">${t('Open in Google Maps ↗', 'افتح في خرائط Google ↗')}</a> · <a href="${RL.RAIL.book}" target="_blank" rel="noopener">${t('Book ↗', 'احجز ↗')}</a></p>`);
+    });
     const legend = document.getElementById('dmLegend');
-    if (legend) legend.innerHTML = `<span><i style="background:#245c48"></i>${t('Areas', 'المناطق')}</span><span><i style="background:#b48a3c"></i>${t('Landmarks', 'معالم')}</span><span><i style="background:#d0662f"></i>${t('Local partners (demo)', 'شركاء محليون (تجريبي)')}</span>`;
+    if (legend) legend.innerHTML = `<span><i style="background:#245c48"></i>${t('Areas', 'المناطق')}</span><span><i style="background:#b48a3c"></i>${t('Landmarks', 'معالم')}</span><span><i style="background:#d0662f"></i>${t('Local partners (demo)', 'شركاء محليون (تجريبي)')}</span><span><i style="background:#2b3a67"></i>${t('Etihad Rail stations', 'محطات قطار الاتحاد')}</span>`;
   }
 
   window.DHAFRA_MAP = {
@@ -68,6 +73,12 @@
       if (!map) return;
       document.getElementById('map').scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => { map.flyTo(ll, 10, { duration: 1 }); setTimeout(() => L.popup({ maxWidth: 260 }).setLatLng(ll).setContent(html).openOn(map), 1100); }, 400);
+    },
+    showStations() {
+      if (!map) return;
+      document.getElementById('map').scrollIntoView({ behavior: 'smooth' });
+      const ks = Object.keys(markers).filter(k => k.startsWith('st_'));
+      setTimeout(() => { map.fitBounds(L.latLngBounds(ks.map(k => markers[k].getLatLng())).pad(0.2)); setTimeout(() => markers['st_liwa'] && markers['st_liwa'].openPopup(), 600); }, 400);
     },
     get map() { return map; },
     redraw: draw

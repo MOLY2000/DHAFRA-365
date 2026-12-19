@@ -60,7 +60,17 @@
   const today = () => new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
 
   function build(opts) {
-    const start = STARTS.find(s => s.id === opts.start) || STARTS[0];
+    const R = window.DHAFRA_RAIL;
+    let start = STARTS.find(s => s.id === opts.start) || STARTS[0];
+    let rail = null;
+    if (opts.mode === 'rail' && R) {
+      const sc = R.schedule(opts.date);
+      const out = sc.out[Math.min(opts.train || 0, sc.out.length - 1)];
+      const st = R.RAIL.stations.liwa;
+      start = { id: 'rail', n: st.n, ll: st.ll };
+      opts = Object.assign({}, opts, { time: out.liwa + 15 });
+      rail = { sc, out, cls: opts.cls === 'premium' ? 1 : 0 };
+    }
     const chosen = STOPS.filter(s => opts.stops.includes(s.id));
     const sunset = sunsetMin(opts.date);
     const day = chosen.filter(s => s.kind === 'day');
@@ -99,7 +109,20 @@
     const cost = plan.reduce((a, p) => a + (p.s.per === 'person' ? p.s.cost * people : p.s.cost), 0);
     const kmTotal = plan.reduce((a, p) => a + p.dr.km, 0);
     const driveTotal = plan.reduce((a, p) => a + p.dr.min, 0);
-    return { start, plan, moved, sunset, cost, kmTotal, driveTotal, people, budget: opts.budget };
+    let total = cost;
+    if (rail) {
+      const st = window.DHAFRA_RAIL.RAIL.stations.liwa;
+      const back = drive(at, st.ll);
+      const ready = now + back.min + 10;
+      const overnight = plan.some(p => p.s.kind === 'night');
+      let ret = null, nextDay = false;
+      if (overnight) { ret = rail.sc.back[0]; nextDay = true; }
+      else { ret = rail.sc.back.find(x => x.dep >= ready) || null; }
+      rail.back = ret; rail.nextDay = nextDay; rail.toStation = back; rail.ready = ready;
+      rail.fare = window.DHAFRA_RAIL.RAIL.fares.auh_liwa[rail.cls];
+      total += rail.fare * people * 2;
+    }
+    return { start, plan, moved, sunset, cost: total, kmTotal, driveTotal, people, budget: opts.budget, rail, time: opts.time };
   }
 
   let last = null;
@@ -129,7 +152,7 @@
 
   function render() {
     const s = section();
-    const keep = last ? last.opts : { date: today(), time: 600, start: 'liwa', people: 2, budget: 1500, stops: DEFAULT };
+    const keep = last ? last.opts : { date: today(), time: 600, start: 'liwa', people: 2, budget: 1500, stops: DEFAULT, mode: 'car', train: 0, cls: 'comfort' };
     s.innerHTML = `
       <h2>${t('Plan my day · ordered by time, sunset last', 'خطط يومي · مرتّب حسب الوقت والغروب في النهاية')}</h2>
       <p class="muted">${t('Pick what you want to do. The planner puts daylight stops first in the shortest order, times Moreeb Dune for sunset, and keeps the camp for after dark. Sunset is calculated for your date in Liwa.',
@@ -137,8 +160,11 @@
       <div class="card pl-form">
         <div class="fields">
           <label>${t('Date', 'التاريخ')}<input type="date" id="plDate" value="${keep.date}"></label>
-          <label>${t('Start time', 'وقت الانطلاق')}<input type="time" id="plTime" value="${String(Math.floor(keep.time / 60)).padStart(2, '0')}:${String(keep.time % 60).padStart(2, '0')}"></label>
-          <label>${t('Starting from', 'الانطلاق من')}<select id="plStart">${STARTS.map(x => `<option value="${x.id}"${x.id === keep.start ? ' selected' : ''}>${x.n[+isAr()]}</option>`).join('')}</select></label>
+          <label class="pl-car">${t('Start time', 'وقت الانطلاق')}<input type="time" id="plTime" value="${String(Math.floor(keep.time / 60)).padStart(2, '0')}:${String(keep.time % 60).padStart(2, '0')}"></label>
+          <label>${t('How you travel', 'طريقة الوصول')}<select id="plMode"><option value="car"${keep.mode !== 'rail' ? ' selected' : ''}>🚗 ${t('By car', 'بالسيارة')}</option><option value="rail"${keep.mode === 'rail' ? ' selected' : ''}>🚆 ${t('Etihad Rail from Abu Dhabi', 'قطار الاتحاد من أبوظبي')}</option></select></label>
+          <label class="pl-rail">${t('Train from Abu Dhabi', 'القطار من أبوظبي')}<select id="plTrain"></select></label>
+          <label class="pl-rail">${t('Class', 'الدرجة')}<select id="plCls"><option value="comfort"${keep.cls !== 'premium' ? ' selected' : ''}>${t('Comfort', 'المريحة')}</option><option value="premium"${keep.cls === 'premium' ? ' selected' : ''}>${t('Premium', 'المميزة')}</option></select></label>
+          <label class="pl-car">${t('Starting from', 'الانطلاق من')}<select id="plStart">${STARTS.map(x => `<option value="${x.id}"${x.id === keep.start ? ' selected' : ''}>${x.n[+isAr()]}</option>`).join('')}</select></label>
           <label>${t('People', 'عدد الأشخاص')}<input type="number" id="plPeople" min="1" max="20" value="${keep.people}"></label>
           <label>${t('Budget (AED)', 'الميزانية (درهم)')}<input type="number" id="plBudget" min="0" value="${keep.budget}"></label>
         </div>
@@ -147,6 +173,19 @@
       </div>
       <div id="plOut" aria-live="polite"></div>`;
     $('plGo').onclick = go;
+    const syncMode = () => {
+      const rail = $('plMode').value === 'rail';
+      document.querySelectorAll('#planner .pl-rail').forEach(e => e.style.display = rail ? '' : 'none');
+      document.querySelectorAll('#planner .pl-car').forEach(e => e.style.display = rail ? 'none' : '');
+      const R = window.DHAFRA_RAIL;
+      if (R) {
+        const sc = R.schedule($('plDate').value || today());
+        const cur = Number($('plTrain').value || keep.train || 0);
+        $('plTrain').innerHTML = sc.out.map((x, i) => `<option value="${i}"${i === cur ? ' selected' : ''}>${R.fmt(x.dep)} → ${t('Liwa', 'ليوا')} ≈ ${R.fmt(x.liwa)}</option>`).join('');
+      }
+    };
+    $('plMode').onchange = syncMode; $('plDate').onchange = syncMode;
+    syncMode();
     if (last) show(build(last.opts), last.opts);
     navLink();
   }
@@ -157,6 +196,9 @@
       date: $('plDate').value || today(),
       time: hh * 60 + mm,
       start: $('plStart').value,
+      mode: $('plMode').value,
+      train: Number($('plTrain').value || 0),
+      cls: $('plCls').value,
       people: Number($('plPeople').value) || 1,
       budget: Number($('plBudget').value) || 0,
       stops: [...document.querySelectorAll('.pl-stop input:checked')].map(i => i.value)
@@ -179,17 +221,22 @@
     if (r.moved.length) warn.push(t(`Not enough daylight for: ${r.moved.map(m => m.n[0]).join(', ')}. Start earlier or keep it for tomorrow morning.`,
       `لا يكفي ضوء النهار لـ: ${r.moved.map(m => m.n[1]).join('، ')}. انطلق أبكر أو اتركه لصباح الغد.`));
     if (r.budget && r.cost > r.budget) warn.push(t(`Estimated cost ${r.cost} AED is above your budget of ${r.budget} AED.`, `التكلفة التقديرية ${r.cost} درهم أعلى من ميزانيتك ${r.budget} درهم.`));
+    const sunStop = r.plan.find(x => x.s.kind === 'sunset');
+    if (sunStop && sunStop.begin > r.sunset) warn.push(t(`You reach Moreeb Dune after sunset (${fmt(r.sunset)}). Take an earlier train or start earlier.`, `ستصل إلى تل مرعب بعد الغروب (${fmt(r.sunset)}). خذ قطاراً أبكر أو انطلق أبكر.`));
+    if (r.rail && !r.rail.back) warn.push(t('Your day ends after the last train back to Abu Dhabi. Remove a stop, take an earlier train, or stay overnight at the camp.', 'يومك ينتهي بعد آخر قطار إلى أبوظبي. احذف مكاناً، أو خذ قطاراً أبكر، أو بِت في المخيم.'));
     const pts = [r.start.ll, ...r.plan.map(p => p.s.ll)];
     const g = `https://www.google.com/maps/dir/?api=1&origin=${pts[0].join(',')}&destination=${pts[pts.length - 1].join(',')}${pts.length > 2 ? '&waypoints=' + pts.slice(1, -1).map(p => p.join(',')).join('|') : ''}&travelmode=driving`;
     out.innerHTML = `
       <div class="pl-summary">
         <div><small>${t('Sunset in Liwa', 'الغروب في ليوا')}</small><div class="stat">🌅 ${fmt(r.sunset)}</div></div>
         <div><small>${t('Driving (estimate)', 'القيادة (تقديرية)')}</small><div class="stat">${Math.floor(r.driveTotal / 60)}${t('h', 'س')} ${r.driveTotal % 60}${t('m', 'د')}</div><small>${r.kmTotal} km</small></div>
-        <div><small>${t('Estimated cost', 'التكلفة التقديرية')}</small><div class="stat">${r.cost.toLocaleString('en-US')} AED</div><small>${r.people} ${t('people', 'أشخاص')}</small></div>
+        <div><small>${t('Estimated cost', 'التكلفة التقديرية')}</small><div class="stat">${r.cost.toLocaleString('en-US')} AED</div><small>${r.people} ${t('people', 'أشخاص')}${r.rail ? t(' · incl. return train tickets', ' · شامل تذاكر القطار ذهاباً وإياباً') : ''}</small></div>
       </div>
       ${warn.map(w => `<p class="pl-warn">⚠️ ${w}</p>`).join('')}
       <ol class="pl-line">
-        <li class="pl-start"><b>${fmt(last.opts.time)}</b> · ${t('Leave', 'الانطلاق من')} ${r.start.n[+isAr()]}</li>
+        ${r.rail ? `<li class="pl-train">🚆 <b>${fmt(r.rail.out.dep)}</b> ${t('Abu Dhabi (MBZ City) → Liwa', 'أبوظبي (مدينة محمد بن زايد) ← ليوا')} ≈ <b>${fmt(r.rail.out.liwa)}</b> · ${r.rail.fare} AED${t(' / person', ' للشخص')}</li>
+        <li class="pl-drive">🚕 ${t('Taxi or rental car from Liwa Station (book ahead)', 'تاكسي أو سيارة مستأجرة من محطة ليوا (احجز مسبقاً)')}</li>` : ''}
+        <li class="pl-start"><b>${fmt(r.time)}</b> · ${t('Leave', 'الانطلاق من')} ${r.start.n[+isAr()]}</li>
         ${r.plan.map((p, i) => `
           ${p.dr.min ? `<li class="pl-drive">🚗 ${p.dr.min} ${t('min', 'د')} · ${p.dr.km} km</li>` : ''}
           ${p.wait > 4 ? `<li class="pl-drive">☕ ${t(`Free time before sunset: ${dur(p.wait)} (rest, lunch, or add a stop)`, `وقت حر قبل الغروب: ${dur(p.wait)} (استراحة أو غداء أو أضف مكاناً)`)}</li>` : ''}
@@ -197,6 +244,8 @@
             <span class="pl-num">${i + 1}</span>
             <div><b>${fmt(p.begin)} – ${fmt(p.end)}</b> · ${p.s.icon} ${p.s.n[+isAr()]}<br><small>${p.s.note[+isAr()]}${p.s.cost ? ` · ${p.s.cost} AED${p.s.per === 'person' ? t(' / person', ' للشخص') : ''}` : ''}</small></div>
           </li>`).join('')}
+        ${r.rail && r.rail.back ? `<li class="pl-drive">🚕 ${r.rail.toStation.min} ${t('min to Liwa Station', 'د إلى محطة ليوا')}</li>
+        <li class="pl-train">🚆 <b>${fmt(r.rail.back.dep)}</b>${r.rail.nextDay ? ` <small>(${t('next morning', 'صباح اليوم التالي')})</small>` : r.rail.back.late ? ` <small>(${t('after midnight', 'بعد منتصف الليل')})</small>` : ''} ${t('Liwa → Abu Dhabi', 'ليوا ← أبوظبي')} ≈ <b>${fmt(r.rail.back.auh)}</b></li>` : ''}
       </ol>
       <div class="actions">
         <button id="plMap">🗺️ ${t('Show route on the map', 'اعرض المسار على الخارطة')}</button>
@@ -237,6 +286,7 @@
     .pl-line{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
     .pl-line li{padding:6px 10px}
     .pl-start{font-weight:600;color:#245c48}
+    .pl-train{background:#142d27;color:#f4e6c5;border-radius:12px}.pl-train b{color:#fff}
     .pl-drive{color:#6b6b5d;font-size:14px;border-inline-start:3px dashed #d0662f;margin-inline-start:16px}
     .pl-stopline{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:12px;box-shadow:0 1px 0 #eadfc8}
     .pl-num{background:#245c48;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
