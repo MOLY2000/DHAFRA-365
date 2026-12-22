@@ -1,4 +1,6 @@
 # DHAFRA 365 — One Visit. Lasting Impact.
+
+**Judges: start with [JUDGES.md](JUDGES.md)** — the 3-minute path, what is real and what is demo, evidence and the partnership. The submitted MVP is [`v7/`](https://moly2000.github.io/DHAFRA-365/v7/).
 Tatweer Hackathon / Community Track / MOLY2000
 
 Bilingual static prototype: DARE rule-based discovery, schematic region map, local product and event discovery, voluntary Leave Your Mark drafts, and local Impact Passport. Open index.html or deploy all files at the root of GitHub Pages. No installation required.
