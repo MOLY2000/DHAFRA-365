@@ -1,0 +1,16 @@
+aside#dhafran{position:fixed;bottom:18px;right:18px;z-index:1000;font:15px/1.5 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;color:#173D35}
+#df-open{display:inline-flex;align-items:center;gap:8px;background:#D4A65A;color:#173D35;border:0;border-radius:999px;padding:13px 22px;font-weight:700;box-shadow:0 12px 28px rgba(15,42,36,.35),0 0 0 4px rgba(212,166,90,.22)}
+#df-open:hover{background:#e2b874}
+#df-panel{position:absolute;bottom:64px;right:0;width:min(400px,calc(100vw - 32px));background:#F5EFE3;border:1px solid rgba(212,166,90,.55);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(10,30,25,.4);max-height:calc(100dvh - 100px);overflow:auto}
+#df-panel header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#0f2a24,#173D35);color:#F5EFE3}
+#df-panel header strong{color:#D4A65A;letter-spacing:.02em}
+#df-panel header button{width:34px;height:34px;padding:0;border-radius:50%;background:rgba(245,239,227,.12);border:0;color:#F5EFE3;font-size:18px}
+#df-log{height:min(260px,30vh);overflow:auto;padding:12px 14px}
+#df-log p{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:14px;background:#fffbf3;border:1px solid #e6dac1;margin:8px 0}
+#df-log .user{background:#173D35;color:#F5EFE3;border-color:#173D35}#df-log .assistant{line-height:1.75}
+#df-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}#df-quick button{font-size:12.5px;padding:7px 11px;border-radius:999px;background:#fffbf3;color:#173D35;border:1px solid #d9c9a6}#df-quick button:hover{border-color:#D4A65A;background:#fbf1dc}
+#df-form{display:flex;gap:6px;padding:10px 12px}#df-form input{min-width:0;border-radius:999px;border:1px solid #cdbb94;background:#fffdf8;padding:10px 14px}#df-form button{border-radius:999px;background:#173D35;color:#F5EFE3}
+#df-status{display:block;padding:8px 14px 12px;font-size:11px;color:#6c6a58}
+#df-voice{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid #e6dac1}#df-voice button,#df-voice select{font-size:12px;padding:7px 10px;min-height:34px;border-radius:999px;background:#fffbf3;color:#173D35;border:1px solid #d9c9a6}
+#df-voice button[aria-pressed=true]{background:#D4A65A;color:#173D35;border-color:#D4A65A}#df-voice-status{font-size:12px;padding:0 14px;min-height:18px}
+#df-tip{margin:10px 12px 0;padding:10px 12px;border-radius:12px;background:#fbf1dc;border:1px solid #D4A65A;font-size:12.5px;line-height:1.6}#df-tip a{color:#173D35;font-weight:bold}#df-voice-pick{max-width:170px}
